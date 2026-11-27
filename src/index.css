@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cortis-red: #e60012;
+    --cortis-red-bright: #ff1212;
+    --cortis-paper: #f6f6f6;
+    --cortis-ink: #111111;
+    --cortis-charcoal: #222222;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.font-display-wide {
+  font-family: "Syncopate", "Chakra Petch", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crinkled white paper editorial background texture */
+.paper-canvas {
+  background-color: #f7f7f7;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 85% 28%, rgba(226, 226, 226, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 40% at 22% 52%, rgba(230, 230, 230, 0.5) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 45% at 78% 72%, rgba(222, 222, 222, 0.52) 0%, transparent 65%),
+    linear-gradient(127deg, rgba(255, 255, 255, 0.65) 0%, rgba(235, 235, 235, 0.35) 36%, rgba(255, 255, 255, 0.8) 54%, rgba(228, 228, 228, 0.3) 100%),
+    linear-gradient(35deg, rgba(232, 232, 232, 0.3) 0%, rgba(255, 255, 255, 0.6) 48%, rgba(225, 225, 225, 0.25) 100%);
+}
+
+/* Halftone dot matrix decorative cluster */
+.halftone-cluster {
+  background-image: radial-gradient(circle, rgba(160, 160, 160, 0.48) 38%, transparent 42%);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0.55) 45%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0.55) 45%, transparent 74%);
+}
+
+/* Slow continuous spin for playing CD */
+@keyframes cd-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cd-spin {
+  animation: cd-spin 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cd-spin {
+    animation: none;
+  }
+}
